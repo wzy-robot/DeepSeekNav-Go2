@@ -1,0 +1,9 @@
+{"wall": 1798702084.086, "kind": "arm_request"}
+{"wall": 1798702084.512, "kind": "subtask_changed", "index": 0, "total": 0, "subtask": "", "state": "PLANNING", "seq": 0, "task_elapsed_odom": null, "plan": null}
+{"wall": 1798702087.615, "kind": "armed", "status": {"state": "PLANNING", "allow_motion": true, "api_mode": "ollama"}}
+{"wall": 1798702087.615, "kind": "instruction", "text": "带我去大绿色垫子那块趴下"}
+{"wall": 1798702217.511, "kind": "subtask_changed", "index": 2, "total": 5, "subtask": "", "state": "RUNNING", "seq": 20, "task_elapsed_odom": null, "plan": null}
+{"wall": 1798702226.524, "kind": "subtask_changed", "index": 3, "total": 5, "subtask": "到达目标位置并停止", "state": "RUNNING", "seq": 23, "task_elapsed_odom": null, "plan": null}
+{"wall": 1798702230.513, "kind": "subtask_changed", "index": 4, "total": 5, "subtask": "执行趴下动作", "state": "RUNNING", "seq": 25, "task_elapsed_odom": null, "plan": null}
+{"wall": 1798702230.621, "kind": "run_end", "end": "auto_sit_or_disarm", "seconds": 143.0, "state": "RUNNING", "subtask": "执行趴下动作", "subtask_index": 4, "subtask_total": 5, "topo": {"nodes": [], "edges": 0, "last_connection": null}, "sit_seen": true}
+{"wall": 1798702230.621, "kind": "disarm_request"}

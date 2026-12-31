@@ -1,0 +1,9 @@
+{"wall": 1798685215.252, "kind": "arm_request"}
+{"wall": 1798685215.279, "kind": "subtask_changed", "index": 0, "total": 0, "subtask": "", "state": "PLANNING", "seq": 0, "task_elapsed_odom": null, "plan": null}
+{"wall": 1798685218.611, "kind": "armed", "status": {"state": "PLANNING", "allow_motion": true, "api_mode": "ollama"}}
+{"wall": 1798685218.612, "kind": "instruction", "text": "去红绿灯立牌前停下并趴下"}
+{"wall": 1798685233.009, "kind": "subtask_changed", "index": 2, "total": 5, "subtask": "", "state": "RUNNING", "seq": 2, "task_elapsed_odom": null, "plan": null}
+{"wall": 1798685272.007, "kind": "subtask_changed", "index": 3, "total": 5, "subtask": "在红绿灯立牌前停止并保持静止", "state": "RUNNING", "seq": 10, "task_elapsed_odom": null, "plan": null}
+{"wall": 1798685276.023, "kind": "subtask_changed", "index": 4, "total": 5, "subtask": "执行趴下动作直至身体完全贴地", "state": "RUNNING", "seq": 12, "task_elapsed_odom": null, "plan": null}
+{"wall": 1798685276.027, "kind": "run_end", "end": "auto_sit_or_disarm", "seconds": 57.4, "state": "RUNNING", "subtask": "执行趴下动作直至身体完全贴地", "subtask_index": 4, "subtask_total": 5, "topo": {"nodes": [], "edges": 0, "last_connection": null}, "sit_seen": true}
+{"wall": 1798685276.027, "kind": "disarm_request"}

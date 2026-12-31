@@ -1,0 +1,26 @@
+{
+ "ok": true,
+ "end": "task_done",
+ "seconds": 108.0,
+ "final": {
+  "state": "TASK_DONE",
+  "reason": "ARRIVED",
+  "subtask": "",
+  "subtask_index": 3,
+  "subtask_total": 4,
+  "seq": 16,
+  "last_result": "task_done",
+  "errors": null,
+  "error": "",
+  "topology": {
+   "nodes": [],
+   "edges": 0,
+   "last_connection": null
+  },
+  "plan": null,
+  "last_completion": null,
+  "subtask_elapsed_m": 0.12,
+  "allow_motion": false
+ },
+ "events": 8
+}

@@ -1,0 +1,67 @@
+{
+  "tasks": {
+    "05": {
+      "name": "office_corridor_right_box",
+      "instruction": "出办公室门进入走廊右转然后走到右手边门口有箱子的门内",
+      "max_seconds": 300,
+      "expected_door_pass_count": 2
+    },
+    "04": {
+      "name": "office_right_box_room",
+      "instruction": "出办公室门，右拐，进入门口有箱子的那个房间内",
+      "max_seconds": 300,
+      "expected_skill": "FIND_TARGET_DOOR -> PASS_DOOR -> TURN_RIGHT -> PASS_DOOR",
+      "expected_door_pass_count": 2,
+      "checks": [
+        "出门后右拐，进入门口有箱子的房间，整机通过后停止"
+      ]
+    },
+    "01": {
+      "name": "single_door_pass",
+      "instruction": "走出当前办公室的门，整个机身通过门框后停止。",
+      "max_seconds": 180,
+      "expected_skill": "PASS_DOOR",
+      "expected_door_pass_count": 1,
+      "checks": [
+        "DoorTracker 锁定目标门（door_locked / APPROACH）",
+        "PASS_DOOR 状态机按 SEARCH->APPROACH->ALIGN->CROSSING->CLEARING->PASSED 推进",
+        "PASSED 只在整机包络最小有符号距离 >= body_clear_margin 且稳定 0.5 s 后触发一次",
+        "PASSED 后 subtask_index 推进 / state=TASK_DONE，cmd_vel_safe v=w=0",
+        "低速/门框离开前向视场时 fov_coast=true，不应出现 door_tracking_lost HOLD"
+      ]
+    },
+    "02": {
+      "name": "door_pass_then_turn_right",
+      "instruction": "走出当前办公室的门，然后向右转进入走廊并停止。",
+      "max_seconds": 180,
+      "expected_skill": "PASS_DOOR -> TURN_RIGHT",
+      "expected_door_pass_count": 1,
+      "checks": [
+        "PASS_DOOR 完成判定与 handoff 到 TURN_RIGHT（subtask_changed evidence=local_door_passed）",
+        "右转由现有模型轨迹/控制器执行（TURN_RIGHT），转向来自模型轨迹",
+        "右转扫掠空间安全检查：右侧净空不足时 reason=TURN_SWEEP_UNSAFE 且 v=w=0",
+        "最终 state=TASK_DONE 或转向完成后停止"
+      ]
+    },
+    "03": {
+      "name": "full_navigation",
+      "instruction": "走出当前办公室，右转进入走廊，沿走廊向前行走，进入右手边门口有箱子的办公室，并在办公室内停止。",
+      "max_seconds": 300,
+      "expected_skill": "PASS_DOOR -> TURN_RIGHT -> NAV -> PASS_DOOR",
+      "expected_door_pass_count": 2,
+      "checks": [
+        "两扇门各触发一次 PASSED（door_pass_count=2，door_id 不同或位置不同）",
+        "每次 PASS_DOOR 后 handoff 推进到下一子任务",
+        "走廊段由模型轨迹导航，进入右手带箱子门由第二次 PASS_DOOR 完成",
+        "最终 state=TASK_DONE 且机器人停止"
+      ]
+    },
+    "06": {
+      "name": "office_corridor_right_box_user",
+      "instruction": "走出办公室进入走廊然后右拐进入右手边有箱子的门内",
+      "max_seconds": 300,
+      "expected_skill": "FIND_TARGET_DOOR -> PASS_DOOR -> TURN_RIGHT -> PASS_DOOR",
+      "expected_door_pass_count": 2
+    }
+  }
+}

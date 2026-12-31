@@ -1,0 +1,8 @@
+{"wall": 1798613883.034, "kind": "arm_request"}
+{"wall": 1798613883.585, "kind": "subtask_changed", "index": 0, "total": 0, "subtask": "", "state": "PLANNING", "seq": 0, "task_elapsed_odom": null, "plan": null}
+{"wall": 1798613886.59, "kind": "armed", "status": {"state": "PLANNING", "allow_motion": true, "api_mode": "ollama"}}
+{"wall": 1798613886.59, "kind": "instruction", "text": "去蓝色大桶水那里"}
+{"wall": 1798613973.591, "kind": "subtask_changed", "index": 2, "total": 4, "subtask": "", "state": "RUNNING", "seq": 9, "task_elapsed_odom": null, "plan": null}
+{"wall": 1798613987.585, "kind": "subtask_changed", "index": 3, "total": 4, "subtask": "", "state": "RUNNING", "seq": 13, "task_elapsed_odom": null, "plan": null}
+{"wall": 1798613994.584, "kind": "run_end", "end": "task_done", "seconds": 108.0, "state": "TASK_DONE", "subtask": "", "subtask_index": 3, "subtask_total": 4, "topo": {"nodes": [], "edges": 0, "last_connection": null}, "sit_seen": false}
+{"wall": 1798613994.584, "kind": "disarm_request"}

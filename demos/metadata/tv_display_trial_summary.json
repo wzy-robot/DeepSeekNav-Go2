@@ -1,0 +1,26 @@
+{
+ "ok": false,
+ "end": "auto_sit_or_disarm",
+ "seconds": 58.9,
+ "final": {
+  "state": "TASK_DONE",
+  "reason": "TASK_DONE",
+  "subtask": "",
+  "subtask_index": 4,
+  "subtask_total": 5,
+  "seq": 13,
+  "last_result": "task_done",
+  "errors": null,
+  "error": "",
+  "topology": {
+   "nodes": [],
+   "edges": 0,
+   "last_connection": null
+  },
+  "plan": null,
+  "last_completion": null,
+  "subtask_elapsed_m": 0.01,
+  "allow_motion": false
+ },
+ "events": 9
+}

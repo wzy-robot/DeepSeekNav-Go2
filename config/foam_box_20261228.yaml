@@ -1,0 +1,167 @@
+api_mode: local
+nav_mode: explore
+lightnav_url: ws://127.0.0.1:8051
+lightnav_timeout_s: 20.0
+lightnav_ack_timeout_s: 3.0
+lightnav_chunk_dt_s: 0.4
+lightnav_feed_hz: 10.0
+lightnav_target_found_frames: 3
+target_memory_enabled: true
+target_temp_loss_sec: 12.0
+target_recovery_max_cycles: 12
+target_assoc_base_px: 40.0
+target_assoc_motion_gain: 0.75
+target_assoc_max_px: 180.0
+target_edge_margin_px: 12.0
+target_identity_min_confidence: 0.75
+target_semantic_detect_interval_s: 4.0
+target_semantic_assoc_max_m: 0.8
+target_memory_min_confidence: 0.55
+target_approach_stop_m: 0.3
+target_memory_control_max_s: 60.0
+target_position_covariance_max_m2: 1.0
+target_depth_std_m: 0.12
+target_pixel_std_px: 8.0
+target_odom_std_m: 0.25
+target_odom_yaw_std_rad: 0.08
+target_odom_covariance_m: 0.025
+target_odom_yaw_covariance_rad: 0.01
+target_position_growth_mps: 0.03
+target_confirmation_min_distance_m: 0.05
+target_confirmation_max_distance_m: 8.0
+target_accept_bottom_clamped: false
+camera_forward_offset_m: 0.0
+camera_left_offset_m: 0.0
+slow_event_rate_limit_per_min: 12
+search_rot_deg: 20.0
+search_rotate_w: 0.5
+search_move_m: 0.4
+search_vmax: 0.25
+search_max_moves: 20
+search_total_s: 240.0
+search_action_timeout_s: 8.0
+search_spin_step_deg: 30.0
+search_spin_timeout_s: 24.0
+local_search_budget_m: 0.5
+search_reobserve_sec: 12.0
+lock_tol_px: 40.0
+arrive_radius_m: 0.35
+arrive_stop_m: 0.3
+lightnav_chunk_ttl_s: 12.0
+rgbd_pair_max_gap_s: 0.25
+dist_sample_ttl_s: 25.0
+dist_sample_max_gap_s: 15.0
+dist_valid_spread_m: 0.2
+arrive_latch_confirm_s: 1.5
+arrive_timeout_s: 30.0
+max_pivot_yaw_deg: 30.0
+slowbrain_vision: true
+api_timeout_s: 20.0
+api_retries: 1
+api_max_tokens: 900
+api_disable_thinking: true
+relay_dir: /home/nvidia/wanyi_go2_control/src/DeepSeekNav/relay
+relay_timeout_s: 40.0
+robot_length_m: 0.8
+robot_width_m: 0.6
+robot_height_m: 0.4
+image_width: 640
+image_height: 480
+hfov_deg: 69.0
+camera_height_m: 0.35
+history_frames: 5
+frame_stride: 2
+jpeg_quality: 80
+horizon: 10
+horizon_min: 5
+waypoint_dt_s: 1.0
+backup_trigger_rows: 3
+infer_min_interval_s: 0.45
+trajectory_stale_s: 30.0
+request_min_progress_m: 0.12
+request_min_lead_s: 1.4
+request_lead_latency_factor: 1.25
+control_hz: 20.0
+v_max: 0.3
+w_max: 0.45
+a_v: 0.6
+a_w: 1.5
+lookahead_m: 0.45
+turn_in_place_rad: 0.7
+rotate_w: 0.5
+min_step_v: 0.25
+end_brake_m: 0.15
+waypoint_reach_m: 0.08
+waypoint_slow_m: 0.35
+in_place_turn_m: 0.06
+reanchor_yaw_rad: 0.25
+stop_gap_m: 0.16
+brake_gap_m: 0.4
+depth_max_m: 0.9
+depth_valid_max_m: 5.0
+depth_valid_min_ratio: 0.05
+depth_lidar_fusion: true
+depth_cone_deg: 32.0
+depth_path_half_deg: 16.0
+door_traversal:
+  enabled: true
+  approach_distance_m: 0.8
+  approach_tolerance_m: 0.2
+  min_clearance_m: 0.0
+  body_clear_margin_m: 0.15
+  completion_stable_sec: 0.5
+  tracking_timeout_sec: 1.0
+  max_tracking_uncertainty_m: 0.15
+  min_detection_frames: 3
+  search_timeout_s: 75.0
+  selection_ttl_s: 8.0
+  match_window_s: 4.0
+  state_update_hz: 15.0
+  enable_lidar_evidence: true
+  enable_odom_tracking: true
+  enable_debug_log: true
+  log_path: ''
+  max_lost_sec: 6.0
+  odom_jump_step_m: 0.5
+  odom_max_speed_mps: 2.5
+  uncertainty_growth_mps: 0.03
+  clearing_coast_timeout_s: 3.0
+  crossing_coast_timeout_s: 12.0
+  coast_stall_timeout_s: 2.0
+  coast_progress_min_m: 0.02
+  fov_blind_deg: 78.0
+  fov_near_m: 0.12
+  evidence_window_s: 4.0
+  evidence_narrow_m: 1.1
+  evidence_release_m: 1.8
+  evidence_expand_delta_m: 0.5
+  evidence_side_conflict_m: 0.25
+  assoc_max_dist_m: 0.8
+  assoc_max_angle_deg: 25.0
+  assoc_max_width_diff_m: 0.55
+  lidar_bin_deg: 3.0
+  lidar_max_range_m: 6.0
+  lidar_min_post_points: 3
+  lidar_min_post_height_m: 0.4
+  max_width_m: 1.8
+  min_width_m: 0.6
+  detect_lock_range_m: 4.5
+  detect_bearing_tol_deg: 10.0
+  turn_sweep_radius_m: 0.65
+  turn_sweep_require_evidence: true
+  align_yaw_tol_deg: 40.0
+sensor_stale_s: 0.6
+odom_stale_s: 0.5
+odom_match_max_gap_s: 0.3
+cmd_watchdog_s: 0.35
+planner_plan_path: /home/nvidia/wanyi_go2_control/src/DeepSeekNav/config/subtask_plan.json
+topo_memory_path: /home/nvidia/wanyi_go2_control/src/DeepSeekNav/run/foam_box_20261228_memory.json
+motion_enabled: false
+require_stand: true
+episode_max_s: 180.0
+rgb_topic: /camera/camera/color/image_raw
+depth_topic: /camera/camera/aligned_depth_to_color/image_raw
+odom_topic: /odom
+cmd_topic: /mpc/cmd_vel
+instruction_topic: /deepseeknav/instruction
+status_topic: /deepseeknav/status

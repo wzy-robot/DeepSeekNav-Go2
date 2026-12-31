@@ -1,0 +1,81 @@
+# rosbag2 QoS overrides for DeepSeekNav door-test recording (ROS 2 Humble).
+# Verified on NX (2026-12-21, read-only `ros2 topic info -v`):
+#   /livox/lidar                     sensor_msgs/PointCloud2  RELIABLE / VOLATILE  (livox xfer_format:=0)
+#   /camera/camera/color/image_raw   sensor_msgs/Image        RELIABLE / TRANSIENT_LOCAL
+#   /camera/camera/aligned_depth_to_color/image_raw
+#                                    sensor_msgs/Image        RELIABLE / TRANSIENT_LOCAL
+#   /camera/camera/color/camera_info sensor_msgs/CameraInfo   (reliable)
+#   /odom                            nav_msgs/Odometry        RELIABLE / VOLATILE
+#   /tf                              tf2_msgs/TFMessage       RELIABLE / VOLATILE
+#   /tf_static                       tf2_msgs/TFMessage       RELIABLE / TRANSIENT_LOCAL
+# Subscriber side: sensor topics are requested BEST_EFFORT / VOLATILE (compatible
+# with both RELIABLE and BEST_EFFORT publishers); /tf_static MUST request
+# TRANSIENT_LOCAL to receive the latched static transforms.
+/livox/lidar:
+  reliability: best_effort
+  durability: volatile
+  history: keep_last
+  depth: 10
+/livox/imu:
+  reliability: best_effort
+  durability: volatile
+  history: keep_last
+  depth: 20
+/camera/camera/color/image_raw:
+  reliability: best_effort
+  durability: volatile
+  history: keep_last
+  depth: 5
+/camera/camera/aligned_depth_to_color/image_raw:
+  reliability: best_effort
+  durability: volatile
+  history: keep_last
+  depth: 5
+/camera/camera/color/camera_info:
+  reliability: reliable
+  durability: volatile
+  history: keep_last
+  depth: 10
+/odom:
+  reliability: best_effort
+  durability: volatile
+  history: keep_last
+  depth: 50
+/tf:
+  reliability: best_effort
+  durability: volatile
+  history: keep_last
+  depth: 100
+/tf_static:
+  reliability: reliable
+  durability: transient_local
+  history: keep_last
+  depth: 100
+/lf/sportmodestate:
+  reliability: best_effort
+  durability: volatile
+  history: keep_last
+  depth: 20
+/mpc/cmd_vel:
+  reliability: reliable
+  durability: volatile
+  history: keep_last
+  depth: 50
+/mpc/cmd_vel_safe:
+  reliability: reliable
+  durability: volatile
+  history: keep_last
+  depth: 50
+/deepseeknav/status:
+  reliability: reliable
+  durability: volatile
+  history: keep_last
+  depth: 20
+/deepseeknav/instruction:
+  reliability: reliable
+  durability: volatile
+  history: keep_all
+/deepseeknav/arm:
+  reliability: reliable
+  durability: volatile
+  history: keep_all

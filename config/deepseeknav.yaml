@@ -1,0 +1,221 @@
+# DeepSeekNav runtime config (flat YAML; secrets come from env, never here)
+# API endpoint / model / key are overridden by DEEPSEEK_BASE_URL / DEEPSEEK_MODEL / DEEPSEEK_API_KEY.
+
+api_mode: local
+# Architecture mode: explore = DeepSeek LLM slow brain + LightNav-0.5 local fast
+# brain (door skill isolated off); legacy = original rule slow brain + DeepSeek
+# API fast brain + door traversal.  Restore old behaviour with nav_mode: legacy.
+nav_mode: explore
+lightnav_url: ws://127.0.0.1:8051   # 8050 = 同事在用的 LightNav-0 服务，勿占
+lightnav_timeout_s: 20.0
+lightnav_ack_timeout_s: 3.0
+lightnav_chunk_dt_s: 0.40
+lightnav_feed_hz: 10.0
+lightnav_target_found_frames: 3
+
+# Target Memory Lock：identity 与实时 visual tracking 分离
+target_memory_enabled: true   # 20261231 短时记忆：仅保留'本次锁定目标最后观测位置'用于盲走近，不再恢复旧记忆文件
+target_temp_loss_sec: 12.0
+target_recovery_max_cycles: 12
+target_assoc_base_px: 40.0
+target_assoc_motion_gain: 0.75
+target_assoc_max_px: 180.0
+target_edge_margin_px: 12.0
+
+# 目标空间记忆：身份、视觉跟踪、位置有效性分开
+target_identity_min_confidence: 0.75
+target_identity_min_confidence_partial: 0.40
+target_memory_min_confidence: 0.55
+target_approach_stop_m: 0.65   # 中心到目标; = 车头前缘 0.25m (车长0.8m)
+target_memory_control_max_s: 60.0   # 20261231: 本次锁定最后位置盲走窗口 60s (20s 在 ARRIVE 前已过期导致 ROTATE 卡 0.75m)
+target_position_covariance_max_m2: 4.0
+target_position_covariance_dist_scale: 0.6
+# 高目标（电视/显示器支架/红绿灯，离地高度 >= target_high_height_m）：
+# 走近后会从画面上沿出画，停在投影点前 target_high_stop_m 的观察位即可
+target_high_height_m: 0.75
+target_high_stop_m: 0.25
+target_gate_relax_m: 1.2
+# 末端直线接近: 锁定目标 <=1.0m 后冻结目标锚点, 只走直线; w 限幅 0.06, 不跟快脑转向
+target_terminal_approach_m: 1.0
+target_terminal_speed_mps: 0.16
+target_terminal_w_max: 0.06
+target_terminal_kp: 0.6
+target_terminal_deadband_rad: 0.035
+target_terminal_enter_bearing_rad: 0.40
+target_terminal_align_rad: 0.30
+# 目标点更新门限: 贴边/裁剪框不更新 XY; 单次更新位移上限 0.25m
+target_xy_update_max_m: 0.25
+target_xy_edge_margin_frac: 0.12
+target_tv_min_width_m: 0.60   # 电视目标最小估算宽度(米): 小于此值(如桌面显示器~0.34m)拒收
+target_depth_std_m: 0.12
+target_pixel_std_px: 8.0
+target_odom_std_m: 0.25
+target_odom_yaw_std_rad: 0.08
+target_odom_covariance_m: 0.025
+target_odom_yaw_covariance_rad: 0.01
+target_position_growth_mps: 0.01
+target_confirmation_min_distance_m: 0.05
+target_confirmation_max_distance_m: 8.0
+target_accept_bottom_clamped: true
+target_accept_top_clamped: true
+camera_forward_offset_m: 0.40   # 相机在车头最前缘 -> 半车长 0.40m; 深度读数即车头到目标距离
+camera_left_offset_m: 0.0
+
+# 事件驱动慢脑调用上限（正常 APPROACH 不产生这些事件）
+slow_event_rate_limit_per_min: 12
+
+search_rot_deg: 20.0
+search_rotate_w: 0.5   # Go2 死区下限 ~0.5 rad/s; 小角度(20°)为主要约束
+search_move_m: 0.4
+search_vmax: 0.25   # = adapter deadband floor (deploy deadband_min_vx=0.25)
+search_max_moves: 20
+search_total_s: 240.0
+search_action_timeout_s: 8.0   # MOVE/ROTATE 动作时间上限 (死区斜坡/快照过期防冻结)
+# ROTATE_AND_OBSERVE 持续扫描: 链式分段推进 (单段30°), 无固定总角度,
+# 目标重现即中断, 到时限安全退出 -> replan。角速度沿用 search_rotate_w。
+search_spin_step_deg: 30.0
+search_spin_timeout_s: 24.0
+local_search_budget_m: 0.5
+search_reobserve_sec: 12.0    # > LightNav chunk 周期 (实测延迟 2-7s, 周期 ~11s)
+lock_tol_px: 40.0
+arrive_radius_m: 0.65         # 中心到目标到达半径: 0.65 = 车头前缘 0.25m (20-30cm 口径)
+arrive_stop_m: 0.65           # 中心到目标硬停半径 = 车头 0.25m
+lightnav_chunk_ttl_s: 12.0
+# 目标接近/到达证据链 (explore)
+rgbd_pair_max_gap_s: 0.25    # RGB-Depth 配对最大时间差
+dist_sample_ttl_s: 25.0      # 距离样本有效期 (> 2 个 chunk 周期)
+dist_sample_max_gap_s: 15.0   # 相邻距离样本最大间隔 (> chunk 周期)
+dist_valid_spread_m: 0.2     # 多帧验证最大跨度
+arrive_latch_confirm_s: 1.5  # 到达距离证据持续窗口
+arrive_timeout_s: 30.0       # ARRIVE 无距离证据超时 -> 停止+replan/失败
+# 执行层 pivot 限幅: 模型原地 pivot chunk 的最大累计转角 (实测 148-162°/chunk,
+# 累计 2297° 会把刚锁定的目标转出视野)
+max_pivot_yaw_deg: 30.0
+pivot_reverse_confirm_chunks: 2   # 连续 2 段反向 pivot 才允许反向(防 <novis> 左右摆头抵消)
+slowbrain_vision: false
+api_timeout_s: 20.0
+api_retries: 1
+api_max_tokens: 900
+api_disable_thinking: true   # fast brain: no thinking mode, low latency on the edge
+relay_dir: /home/nvidia/wanyi_go2_control/src/DeepSeekNav/relay
+relay_timeout_s: 40.0
+
+# robot / camera geometry (Go2 + D435i)
+robot_length_m: 0.80
+robot_width_m: 0.60  # includes lateral safety margins
+robot_height_m: 0.40
+image_width: 640
+image_height: 480
+hfov_deg: 69.0
+camera_height_m: 0.35
+
+# model -> trajectory
+history_frames: 5
+frame_stride: 2
+jpeg_quality: 80
+horizon: 10          # max waypoints per fast-brain reply (batch upper bound)
+horizon_min: 5        # fast brain emits 5..10 rows; row 0 is executed now, rest are backups
+waypoint_dt_s: 1.00  # rows 1 s apart -> 10 rows cover ~3 m at 0.3 m/s
+backup_trigger_rows: 3
+infer_min_interval_s: 0.45
+trajectory_stale_s: 30.0
+request_min_progress_m: 0.12
+request_min_lead_s: 1.40
+request_lead_latency_factor: 1.25
+
+# tracking
+control_hz: 20.0
+v_max: 0.30
+w_max: 0.45
+a_v: 0.60
+a_w: 1.50
+lookahead_m: 0.45
+turn_in_place_rad: 0.70
+rotate_w: 0.50
+min_step_v: 0.25
+end_brake_m: 0.15
+waypoint_reach_m: 0.08   # row 0 reached -> request next batch; backups keep the dog going if it stalls
+waypoint_slow_m: 0.35
+in_place_turn_m: 0.06    # pure in-place rotation chunk: rows share one position, yaw changes -> follow YAW (not position bearing)
+reanchor_yaw_rad: 0.25   # late reply re-anchors onto current heading if robot rotated > this since capture (never for pivot chunks)
+
+# safety
+stop_gap_m: 0.16
+brake_gap_m: 0.40
+depth_max_m: 0.90
+depth_valid_max_m: 8.0     # valid-pixel upper bound (far black TV 4-6 m was rejected at 5.0)
+depth_valid_min_ratio: 0.05
+depth_lidar_fusion: true
+depth_cone_deg: 32.0       # legacy whole-cone value (status only)
+depth_path_half_deg: 16.0  # depth gate corridor half-width along the MODEL waypoint bearing
+
+# ---- local door traversal skill (PASS_DOOR) ----
+# enabled: false falls back to the original model-done / corridor exit logic.
+door_traversal:
+  enabled: true
+  approach_distance_m: 0.80
+  approach_tolerance_m: 0.20
+  min_clearance_m: 0.0  # already included in robot_width_m
+  body_clear_margin_m: 0.15
+  completion_stable_sec: 0.50
+  tracking_timeout_sec: 1.00
+  max_tracking_uncertainty_m: 0.15
+  min_detection_frames: 3
+  search_timeout_s: 75.0
+  selection_ttl_s: 8.0
+  match_window_s: 4.0
+  state_update_hz: 15.0
+  enable_lidar_evidence: true
+  enable_odom_tracking: true
+  enable_debug_log: true
+  log_path: ""   # empty -> nav_node writes <log_dir>/door_transitions.jsonl per run
+  max_lost_sec: 6.0
+  odom_jump_step_m: 0.50
+  odom_max_speed_mps: 2.50
+  uncertainty_growth_mps: 0.03
+  clearing_coast_timeout_s: 3.0
+  crossing_coast_timeout_s: 12.0
+  coast_stall_timeout_s: 2.0
+  coast_progress_min_m: 0.02
+  fov_blind_deg: 78.0
+  fov_near_m: 0.12
+  evidence_window_s: 4.0
+  evidence_narrow_m: 1.10
+  evidence_release_m: 1.80
+  evidence_expand_delta_m: 0.50
+  evidence_side_conflict_m: 0.25
+  assoc_max_dist_m: 0.80
+  assoc_max_angle_deg: 25.0
+  assoc_max_width_diff_m: 0.55
+  lidar_bin_deg: 3.0
+  lidar_max_range_m: 6.0
+  lidar_min_post_points: 3
+  lidar_min_post_height_m: 0.40
+  max_width_m: 1.80
+  min_width_m: 0.60
+  detect_lock_range_m: 4.5
+  detect_bearing_tol_deg: 10.0
+  turn_sweep_radius_m: 0.65
+  turn_sweep_require_evidence: true
+  align_yaw_tol_deg: 40.0
+
+sensor_stale_s: 0.60
+odom_stale_s: 0.50
+odom_match_max_gap_s: 0.30
+cmd_watchdog_s: 0.35
+
+# slow brain: coarse subtask plan (desktop WorkBuddy output) + semantic topology memory
+planner_plan_path: /home/nvidia/wanyi_go2_control/src/DeepSeekNav/config/subtask_plan.json
+topo_memory_path: /home/nvidia/wanyi_go2_control/src/DeepSeekNav/run/topo_memory.json
+
+motion_enabled: false
+require_stand: true
+episode_max_s: 180.0
+
+# topics
+rgb_topic: /camera/camera/color/image_raw
+depth_topic: /camera/camera/aligned_depth_to_color/image_raw
+odom_topic: /odom
+cmd_topic: /mpc/cmd_vel
+instruction_topic: /deepseeknav/instruction
+status_topic: /deepseeknav/status
